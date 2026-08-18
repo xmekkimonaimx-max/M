@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رسالة لنسرين ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Tahoma, sans-serif;
+    background: linear-gradient(135deg, #ffd6e7, #ffeef5, #ffd0df);
+    overflow: hidden;
+  }
+  .hearts { position: fixed; inset: 0; pointer-events: none; }
+  .heart {
+    position: absolute;
+    bottom: -30px;
+    animation: float 7s linear infinite;
+    opacity: .7;
+    font-size: 22px;
+  }
+  @keyframes float {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    15% { opacity: .8; }
+    100% { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+  }
+  .card {
+    width: min(90%, 430px);
+    min-height: 330px;
+    padding: 42px 28px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.78);
+    box-shadow: 0 18px 50px rgba(130, 35, 75, .18);
+    backdrop-filter: blur(10px);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+  }
+  .emoji { font-size: 52px; margin-bottom: 12px; }
+  h1 {
+    color: #9d315e;
+    font-size: 28px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+  button {
+    border: 0;
+    padding: 14px 38px;
+    border-radius: 999px;
+    background: #e94d7c;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(233,77,124,.28);
+    transition: transform .15s, background .15s;
+  }
+  button:hover { transform: scale(1.05); background: #d93d6c; }
+  button:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<div class="hearts">
+  <span class="heart" style="left:8%;animation-delay:0s">❤️</span>
+  <span class="heart" style="left:22%;animation-delay:2s">💕</span>
+  <span class="heart" style="left:42%;animation-delay:4s">💗</span>
+  <span class="heart" style="left:63%;animation-delay:1s">❤️</span>
+  <span class="heart" style="left:82%;animation-delay:3s">💖</span>
+</div>
+
+<div class="card">
+  <div class="emoji" id="emoji">🙂</div>
+  <h1 id="message">مرحبا نسرين 🙂</h1>
+  <button id="next">التالي</button>
+</div>
+
+<script>
+const pages = [
+  { text: "مرحبا نسرين 🙂", emoji: "🙂", button: "التالي" },
+  { text: "لماذا انتي غاضبة 🙂!!؟", emoji: "🙂", button: "بسببك" },
+  { text: "انا خاطيني انا عاقل 🙂", emoji: "🙂", button: "التالي" },
+  { text: "انا مدرتلك والو و بلعي حمارة و مبغيك عمري 😍🙂", emoji: "😍", button: "التالي" },
+  { text: "شاكي تستناي ولي تقودي للانستا", emoji: "😏❤️", button: "❤️" }
+];
+
+let index = 0;
+const message = document.getElementById("message");
+const emoji = document.getElementById("emoji");
+const next = document.getElementById("next");
+
+next.addEventListener("click", () => {
+  if (index < pages.length - 1) {
+    index++;
+    message.textContent = pages[index].text;
+    emoji.textContent = pages[index].emoji;
+    next.textContent = pages[index].button;
+  } else {
+    // إعادة البداية بعد الصفحة الأخيرة
+    index = 0;
+    message.textContent = pages[index].text;
+    emoji.textContent = pages[index].emoji;
+    next.textContent = pages[index].button;
+  }
+});
+</script>
+</body>
+</html>
